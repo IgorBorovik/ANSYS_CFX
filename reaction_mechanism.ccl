@@ -1,0 +1,94 @@
+! CCL file for CFX Reaction Module - Finite Rate Chemistry
+! Generated from Chemkin mechanism
+
+REACTION: GlobalMechanism
+  OPTION = Finite Rate
+  ELEMENTS:
+    O, H, C, N, AR
+  END
+  
+  SPECIES:
+    N2, AR, CH4, O2, CO, H2, H2O, CO2, O, OH
+  END
+  
+  THERMODYNAMICS:
+    LIBRARY = chemkin
+    TRANSPORT = chemkin
+  END
+  
+  UNITS:
+    ENERGY = Joules/mole
+    TIME = seconds
+    LENGTH = meters
+    MASS = kg
+  END
+  
+  REACTION_LIST:
+    
+    ! Reaction 1: CH4 + O2 <=> products (pressure-dependent)
+    REACTION: R1
+      EQUATION = "CH4 + O2 <=> 0.6666666667 CO + 1.3333333333 H2O + 0.3333333333 CH4"
+      TYPE = Pressure Dependent
+      PRESSURE_DEPENDENT_TYPE = PLOG
+      ARRHENIUS:
+        A = 6.0e8 [mol m^-3 s^-1]
+        b = -0.2264
+        Ea = 188406 [J mol^-1]
+      END
+      PLOG_DATA:
+        PRESSURE = 0.01 [atm], A = 1.701967e15 [mol m^-3 s^-1], b = 0, Ea = 188406 [J mol^-1]
+        PRESSURE = 1000 [atm], A = 1.255889e14 [mol m^-3 s^-1], b = 0, Ea = 188406 [J mol^-1]
+      END
+    END
+    
+    ! Reaction 2: 2H2 + O2 <=> 2H2O (pressure-dependent)
+    REACTION: R2
+      EQUATION = "2 H2 + O2 <=> 2 H2O"
+      TYPE = Pressure Dependent
+      PRESSURE_DEPENDENT_TYPE = PLOG
+      ARRHENIUS:
+        A = 7.0e7 [mol m^-3 s^-1]
+        b = -0.5
+        Ea = 88000 [J mol^-1]
+      END
+      PLOG_DATA:
+        PRESSURE = 0.01 [atm], A = 7.0e20 [mol m^-3 s^-1], b = 0, Ea = 88000 [J mol^-1]
+        PRESSURE = 1000 [atm], A = 2.213594e18 [mol m^-3 s^-1], b = 0, Ea = 88000 [J mol^-1]
+      END
+    END
+    
+    ! Reaction 3: 2CO + O2 <=> 2CO2 (pressure-dependent)
+    REACTION: R3
+      EQUATION = "2 CO + O2 <=> 2 CO2"
+      TYPE = Pressure Dependent
+      PRESSURE_DEPENDENT_TYPE = PLOG
+      ARRHENIUS:
+        A = 8.5e6 [mol m^-3 s^-1]
+        b = -1.5
+        Ea = 88000 [J mol^-1]
+      END
+      PLOG_DATA:
+        PRESSURE = 0.01 [atm], A = 8.5e21 [mol m^-3 s^-1], b = 0, Ea = 88000 [J mol^-1]
+        PRESSURE = 1000 [atm], A = 2.687936e14 [mol m^-3 s^-1], b = 0, Ea = 88000 [J mol^-1]
+      END
+    END
+    
+    ! Reaction 4: CO2 + H2 <=> CO + H2O (pressure-dependent)
+    REACTION: R4
+      EQUATION = "CO2 + H2 <=> CO + H2O"
+      TYPE = Pressure Dependent
+      PRESSURE_DEPENDENT_TYPE = PLOG
+      ARRHENIUS:
+        A = 1.0e9 [mol m^-3 s^-1]
+        b = -1
+        Ea = 174000 [J mol^-1]
+      END
+      PLOG_DATA:
+        PRESSURE = 1 [atm], A = 1.0e15 [mol m^-3 s^-1], b = 0, Ea = 174000 [J mol^-1]
+        PRESSURE = 1000 [atm], A = 1.0e12 [mol m^-3 s^-1], b = 0, Ea = 174000 [J mol^-1]
+      END
+    END
+    
+  END
+  
+END
